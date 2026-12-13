@@ -1,6 +1,6 @@
 {
-  "name": "Real-Time Live Dashboard",
-  "short_name": "Live Dash",
+  "name": "Live MC/OP",
+  "short_name": "Live MC/OP",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0b1120",
