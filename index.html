@@ -26,7 +26,6 @@
       border: none;
       display: block;
     }
-    /* ปุ่มติดตั้งแอปแบบลอยมุมขวาล่าง */
     #installBtn {
       position: fixed;
       bottom: 20px;
@@ -63,14 +62,12 @@
     let deferredPrompt = null;
     const installBtn = document.getElementById('installBtn');
 
-    // ดักจับสัญญาณจาก Chrome เมื่อเว็บพร้อมติดตั้งเป็นแอป
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
       installBtn.style.display = 'inline-flex';
     });
 
-    // กดปุ่มเพื่อเด้งหน้าต่างยืนยันติดตั้ง
     installBtn.addEventListener('click', async () => {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
@@ -81,7 +78,6 @@
       deferredPrompt = null;
     });
 
-    // ซ่อนปุ่มอัตโนมัติเมื่อติดตั้งเสร็จแล้ว
     window.addEventListener('appinstalled', () => {
       installBtn.style.display = 'none';
       deferredPrompt = null;
